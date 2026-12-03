@@ -13,7 +13,7 @@ Keep the project's component library, tokens and density, and match its motion l
 
 Every duration, curve, scale and blur below is a specific value, not a range to approximate. `cubic-bezier(0.2, 0, 0, 1)` is not `cubic-bezier(0.4, 0, 0.2, 1)`, and `0.96` is not `0.95`. Use what is written.
 
-Text wrapping, font rendering, tabular numbers and text spacing belong to `better-typography`. Hit areas, focus, keyboard support, ARIA and reduced motion belong to `better-accessibility`. Grouping, section spacing, breakpoints and spatial RTL belong to `better-layout`.
+Text wrapping, font rendering, tabular numbers and text spacing belong to `better-typography`. This skill also owns hit areas, focus, keyboard support, ARIA, reduced motion, role tokens and measured contrast. Grouping, section spacing, breakpoints and spatial RTL belong to `better-layout`.
 
 ## Concentric border radius
 

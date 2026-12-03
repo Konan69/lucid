@@ -29,7 +29,7 @@ Borderless controls need more clearance, because nothing marks where one target 
 </div>
 ```
 
-WCAG target-size requirements, larger usability targets and pseudo-element expansion belong to `better-accessibility`; these clearances are in addition, so expanded hit areas never overlap.
+WCAG target-size requirements, larger usability targets and pseudo-element expansion belong to `better-ui`; these clearances are in addition, so expanded hit areas never overlap.
 
 ## Inset buttons from the edges
 
