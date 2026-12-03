@@ -122,7 +122,7 @@
       "reason": "Generic Better Auth CLI search locations, not paths in Vivid."
     },
     {
-      "owner": ".agents/skills/helix-query-json-dynamic/UPSTREAM.md",
+      "owner": ".agents/skills/helix/query-json-dynamic/UPSTREAM.md",
       "paths": ["docs/error-handling.md"],
       "reason": "Records the upstream file name before it was imported as the bundled ERROR-HANDLING.md."
     },

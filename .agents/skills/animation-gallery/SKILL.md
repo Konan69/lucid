@@ -1,15 +1,15 @@
 ---
 name: animation-gallery
-description: Curated, buildable motion patterns for Vivid on React web and Expo. Use when choosing or implementing a named animation effect and you need exact values, CSS-first web code, Reanimated code, interruption, reduced-motion, and performance guidance. Use animation-vocabulary first when the effect has not been named.
+description: Curated, buildable motion patterns for Vivid on React web and Expo. Use when choosing or implementing a named animation effect and you need exact values, CSS-first web code, Reanimated code, interruption, reduced-motion, and performance guidance. Name the effect from this catalogue before picking a pattern.
 ---
 
 # Animation Gallery
 
-A small catalogue of motion Vivid will actually use. It is an implementation reference, not permission to animate. First apply the frequency and purpose gate from `animate` or `animate-expo`; use `review-animations` after implementation.
+A small catalogue of motion Vivid will actually use. It is an implementation reference, not permission to animate. First apply the frequency and purpose gate from `animate` or `animate-expo`; hold the result to `emil-design-eng` after implementation.
 
 ## Use it
 
-1. Name the effect with `animation-vocabulary`; do not invent a synonym.
+1. Name the effect with a term already in this catalogue; do not invent a synonym.
 2. Pass the gate: **feedback**, **spatial consistency**, **state indication**, or **preventing a jarring change**. Explanation/delight is rare-only.
 3. Open one family below and start from its values and code. CSS is the web default; Motion is optional and not installed.
 4. Preserve interruption, exit, reduced-motion, and performance behavior from the entry.

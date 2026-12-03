@@ -7,7 +7,7 @@ description: Combines all of the `better-*` skills into a single review across a
 
 This skill runs a cross-discipline review. It routes the interface to each `better-*` skill, collects their evidence and consolidates one ranked verdict.
 
-Orchestration is all it owns. Accessibility rules belong to `better-accessibility`, structure to `better-layout`, copy to `better-writing`, type to `better-typography`, color to `better-colors`, visual polish and motion to `better-ui`. Never duplicate or override their rules here.
+Orchestration is all it owns. Structure belongs to `better-layout`, copy to `better-writing`, type to `better-typography`, and accessibility, color, visual polish and motion to `better-ui`. Never duplicate or override their rules here.
 
 Change-scoped review of uncommitted work, branches and pull requests belongs to `interface-review`, which resolves the scope and classifies findings before handing the review back.
 
@@ -49,12 +49,10 @@ Before reviewing, confirm that every owning skill below is available. Load and a
 
 Review in this order so foundational failures are not hidden by polish:
 
-1. `better-accessibility`
-2. `better-layout`
-3. `better-writing`
-4. `better-typography`
-5. `better-colors`
-6. `better-ui`
+1. `better-layout`
+2. `better-writing`
+3. `better-typography`
+4. `better-ui` (accessibility, contrast, and visual polish)
 
 From a domain skill loaded here, take its principles, its references and its verification checks. Its severity ladder and its format are for standalone use; the consolidated format, shared severity and finding cap in this file replace them.
 
