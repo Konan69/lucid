@@ -62,7 +62,7 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle)
  * place standing for about a second after the card was gone (11 November 2026: "i still see its
  * place empty where it was, then a second later the space closes").
  *
- * Gesture, springs and haptics follow Apple's fluid interface rules (`apple-design`): velocity is
+ * Gesture, springs and haptics follow Apple's fluid interface rules: velocity is
  * handed to the spring, the landing point is projected from the flick, a side the card cannot go
  * to resists instead of stopping hard. A vertical move stays the list's scroll.
  */
