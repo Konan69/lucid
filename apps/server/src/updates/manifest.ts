@@ -6,7 +6,7 @@ import type { Catalog, Platform, Release, ReleaseFile } from './release.ts'
  *
  * Ported from `expo-updates-server/pages/api/manifest.ts` (`putUpdateInResponseAsync`,
  * `putNoUpdateAvailableInResponseAsync`) in expo/custom-expo-updates-server. The client that reads
- * the answer is expo-updates 57 (`ios/EXUpdates/AppLoader/FileDownloader.swift`).
+ * the answer is expo-updates 58 (`ios/EXUpdates/AppLoader/FileDownloader.swift`).
  */
 
 /** What one check for an update says about the binary asking. */

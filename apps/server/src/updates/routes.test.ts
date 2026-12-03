@@ -64,7 +64,7 @@ const Manifest = Schema.Struct({
 })
 const decodeManifest = Schema.decodeUnknownEffect(Schema.fromJsonString(Manifest))
 
-/** Real router, filesystem and file responses, driven as expo-updates 57 drives them. */
+/** Real router, filesystem and file responses, driven as expo-updates 58 drives them. */
 layer(NodeHttpServer.layerTest)((it) => {
   it.effect('serves the newest release of a runtime version and the files it names', () =>
     Effect.gen(function* () {

@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
-import { View } from 'react-native'
+import { View, type ViewInstance } from 'react-native'
 import type { ShowKey } from '../../data/connecting'
 import { onForeground } from '../../data/foreground'
 import { useLiveData } from '../../data/live'
@@ -30,7 +30,7 @@ export function FlowProvider({ onKey, children }: { onKey: ShowKey; children: Re
   const held = useMemo(() => {
     const hear = onForeground(connecting.returned)
     const hand = connecting.keyRoute(onKey)
-    return (view: View | null) => {
+    return (view: ViewInstance | null) => {
       const unhear = hear(view)
       const unhand = hand()
       return () => {

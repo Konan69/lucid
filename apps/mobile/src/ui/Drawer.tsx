@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react'
 import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native'
-import { Gesture, GestureDetector } from 'react-native-gesture-handler'
+import {
+  GestureDetector,
+  useExclusiveGestures,
+  usePanGesture,
+  useTapGesture,
+} from 'react-native-gesture-handler'
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
 import {
@@ -22,6 +27,42 @@ const SIDEWAYS = 14
 const UPRIGHT = 12
 /** A flick this fast (points a second) decides the drawer's direction whatever its position. */
 const FLICK = 500
+
+/**
+ * One drag, opening or closing: the same tracking and the same hand-off to the spring. A vertical
+ * move before it activates is the list's scroll (`failOffsetY`).
+ */
+const useDrag = (span: number, activeOffsetX: number | [number, number], enabled: boolean) => {
+  const from = useSharedValue(0)
+  return usePanGesture({
+    enabled,
+    activeOffsetX,
+    failOffsetY: [-UPRIGHT, UPRIGHT],
+    onBegin: () => {
+      'worklet'
+      // Wherever the panel is right now, mid-spring included: a drag picks it up from there.
+      from.value = travel.value
+    },
+    onActivate: () => {
+      'worklet'
+      scheduleOnRN(hideKeyboard)
+    },
+    onUpdate: (event) => {
+      'worklet'
+      travel.value = Math.min(1, Math.max(0, from.value + event.translationX / span))
+    },
+    onDeactivate: (event) => {
+      'worklet'
+      const flung = Math.abs(event.velocityX) > FLICK
+      const open = flung ? event.velocityX > 0 : travel.value > 0.5
+      travel.value = withSpring(open ? 1 : 0, {
+        ...DRAWER_SPRING,
+        velocity: event.velocityX / span,
+      })
+      scheduleOnRN(settleDrawer, open)
+    },
+  })
+}
 
 /**
  * The app with a drawer that comes in from the left over it: over the stack and the system's bar,
@@ -59,49 +100,18 @@ export function Drawer({
   const { colors: c } = useTheme()
   const span = drawerWidth(useWindowDimensions().width)
   const opened = useDrawerOpened()
-  const from = useSharedValue(0)
 
-  /** One drag, opening or closing: the same tracking and the same hand-off to the spring. */
-  const drag = () =>
-    Gesture.Pan()
-      .failOffsetY([-UPRIGHT, UPRIGHT])
-      .onBegin(() => {
-        'worklet'
-        // Wherever the panel is right now, mid-spring included: a drag picks it up from there.
-        from.value = travel.value
-      })
-      .onStart(() => {
-        'worklet'
-        scheduleOnRN(hideKeyboard)
-      })
-      .onChange((event) => {
-        'worklet'
-        travel.value = Math.min(1, Math.max(0, from.value + event.translationX / span))
-      })
-      .onEnd((event) => {
-        'worklet'
-        const flung = Math.abs(event.velocityX) > FLICK
-        const open = flung ? event.velocityX > 0 : travel.value > 0.5
-        travel.value = withSpring(open ? 1 : 0, {
-          ...DRAWER_SPRING,
-          velocity: event.velocityX / span,
-        })
-        scheduleOnRN(settleDrawer, open)
-      })
-
-  const opening = drag()
-    .activeOffsetX(SIDEWAYS)
-    .enabled(reachable && !opened)
-  // Across the panel a drag only closes it: the rows under the finger keep their taps and holds,
-  // and a vertical move is the list's scroll (`failOffsetY`).
-  const shutting = drag().activeOffsetX([-SIDEWAYS, SIDEWAYS])
-  const closing = Gesture.Exclusive(
-    drag().activeOffsetX([-SIDEWAYS, SIDEWAYS]),
-    Gesture.Tap().onEnd(() => {
+  const opening = useDrag(span, SIDEWAYS, reachable && !opened)
+  // Across the panel a drag only closes it: the rows under the finger keep their taps and holds.
+  const shutting = useDrag(span, [-SIDEWAYS, SIDEWAYS], true)
+  const scrimDrag = useDrag(span, [-SIDEWAYS, SIDEWAYS], true)
+  const scrimTap = useTapGesture({
+    onDeactivate: () => {
       'worklet'
       scheduleOnRN(closeDrawer)
-    }),
-  )
+    },
+  })
+  const closing = useExclusiveGestures(scrimDrag, scrimTap)
 
   const dimmed = useAnimatedStyle(() => ({ opacity: travel.value }))
   const slid = useAnimatedStyle(() => ({

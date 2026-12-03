@@ -1,5 +1,5 @@
 import { useState, type Ref } from 'react'
-import { View, type TextInput, type TextInputProps } from 'react-native'
+import { View, type TextInputInstance, type TextInputProps } from 'react-native'
 import { Eye, EyeOff } from 'lucide-react-native'
 import { Field, IconButton } from '../../ui/ui'
 
@@ -8,7 +8,7 @@ import { Field, IconButton } from '../../ui/ui'
  * blind on a phone keyboard is how it comes out wrong; the toggle is one tap and stays where the
  * thumb already is.
  */
-export function Secret({ ref, ...props }: TextInputProps & { ref?: Ref<TextInput> }) {
+export function Secret({ ref, ...props }: TextInputProps & { ref?: Ref<TextInputInstance> }) {
   const [revealed, setRevealed] = useState(false)
   return (
     <View>

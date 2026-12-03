@@ -1,7 +1,14 @@
 import { BlurView } from 'expo-blur'
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from 'expo-glass-effect'
 import type { ReactNode, Ref } from 'react'
-import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
+import {
+  Platform,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
 import { useTheme } from '../theme'
 
 /**
@@ -138,7 +145,10 @@ export function Glass({
  * `border border-border bg-card-translucent`). It takes a `ref` so the caller can make it an
  * animated component, as the reference does, and move it with the shape around it.
  */
-export function GlassMaterial({ ref, style }: { ref?: Ref<View>; style?: StyleProp<ViewStyle> }) {
+export function GlassMaterial({ ref, style }: {
+  ref?: Ref<ViewInstance>
+  style?: StyleProp<ViewStyle>
+}) {
   const { colors: c, dark } = useTheme()
   if (GLASS_SUPPORTED) {
     return (

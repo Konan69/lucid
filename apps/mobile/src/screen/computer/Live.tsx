@@ -2,7 +2,7 @@ import { VividRpcClient } from '@vivid/client-runtime'
 import { ComputerScreen, ComputerState, type Computer } from '@vivid/contracts'
 import { Effect, Result } from 'effect'
 import { lazy, Suspense, useCallback, useState } from 'react'
-import { TurboModuleRegistry, View } from 'react-native'
+import { TurboModuleRegistry, View, type ViewInstance } from 'react-native'
 import { viewerOnGlass } from '../../data/computer'
 import { useLiveData } from '../../data/live'
 
@@ -70,7 +70,7 @@ export function Live({
       setShown({ address: next.address, expiresAt: next.expiresAt })
   }
   const renew = useCallback(
-    (held: View | null) => {
+    (held: ViewInstance | null) => {
       if (held === null) return undefined
       const timer = setTimeout(
         () => void data.run(read()).then(renewed),

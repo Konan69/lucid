@@ -191,12 +191,12 @@ function Lanes({ threads, ...props }: ListProps & { threads: ReadonlyArray<Threa
       ListEmptyComponent={
         Option.isSome(props.empty) && arrangement.archived.length === 0 ? (
           <Said>{props.empty.value}</Said>
-        ) : null
+        ) : undefined
       }
       ListFooterComponent={
         arrangement.archived.length > 0 ? (
           <Shelf {...props} done={arrangement.archived} now={now} />
-        ) : null
+        ) : undefined
       }
       renderItem={({ item }) =>
         Row.$match(item, {

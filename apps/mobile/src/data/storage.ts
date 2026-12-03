@@ -113,7 +113,7 @@ export const keepFile = Effect.fn('Storage.keepFile')(function* (name: string, v
       }
       const file = new File(Paths.document, name)
       if (!file.exists) file.create()
-      file.write(value)
+      file.writeSync(value)
     },
     catch: () => new StorageUnavailable({ message: UNWRITABLE }),
   })
@@ -137,7 +137,7 @@ export const forgetFile = Effect.fn('Storage.forgetFile')(function* (name: strin
 /**
  * Keeps a value in a file of the app's own without holding the app up while it is written.
  *
- * `keepFile` writes through `File.write`, which the installed expo-file-system (57.0.7) does on
+ * `keepFile` writes through `File.writeSync`, which the installed expo-file-system (58.0.13) does on
  * the JavaScript thread: right for a draft, which is a few words and must be down before the app
  * can be closed, and wrong for something the size of a snapshot written while a list is being
  * scrolled. The same package's `expo-file-system/legacy` entry has the one write that is handed

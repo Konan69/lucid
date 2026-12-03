@@ -25,7 +25,7 @@ if (!NodeFS.existsSync(NodePath.join(root, platform))) {
   try {
     run('npm', [
       'pack',
-      'expo-template-bare-minimum@57.0.26',
+      'expo-template-bare-minimum@58.0.31',
       '--ignore-scripts',
       '--prefer-offline',
       '--pack-destination',
@@ -38,7 +38,7 @@ if (!NodeFS.existsSync(NodePath.join(root, platform))) {
       '--platform',
       platform,
       '--template',
-      NodePath.join(directory, 'expo-template-bare-minimum-57.0.26.tgz'),
+      NodePath.join(directory, 'expo-template-bare-minimum-58.0.31.tgz'),
       '--no-install',
     ])
   } finally {

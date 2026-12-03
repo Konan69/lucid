@@ -9,7 +9,7 @@ import { feed, makeWhen, owed, thisReader, todos, type DeviceWaiting } from '@vi
 import { Check } from 'lucide-react-native'
 import { Data, Option } from 'effect'
 import { useState } from 'react'
-import { FlatList, Pressable, View, type ViewToken } from 'react-native'
+import { FlatList, Pressable, View, type ListViewToken } from 'react-native'
 import Animated, { LinearTransition, ReduceMotion } from 'react-native-reanimated'
 import { answer, close, markSeen, usePleased, usePresses } from '../data/feed'
 import { closeOwed, useStandings } from '../data/owed'
@@ -121,7 +121,7 @@ export function Feed() {
 
   // One function for the list's life: FlatList refuses a viewability callback that changes. The
   // session's data does not change while this screen is up, so the first one serves.
-  const [seen] = useState(() => (info: { viewableItems: ReadonlyArray<ViewToken<Row>> }) => {
+  const [seen] = useState(() => (info: { viewableItems: ReadonlyArray<ListViewToken> }) => {
     for (const token of info.viewableItems) {
       if (Row.$is('Waiting')(token.item) && !token.item.item.seen) markSeen(data, token.item.item)
     }

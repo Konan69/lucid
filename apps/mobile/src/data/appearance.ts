@@ -66,7 +66,7 @@ export const paletteOf = (theme: Theme, system: SystemScheme): 'light' | 'dark' 
  * draw itself (menus, pickers, the keyboard) match. The browser preview has no such switch.
  */
 const applyToSystem = (theme: Theme) => {
-  if (Platform.OS !== 'web') Appearance.setColorScheme(theme === 'system' ? 'unspecified' : theme)
+  if (Platform.OS !== 'web') Appearance.setColorScheme(theme === 'system' ? 'auto' : theme)
 }
 
 /** The theme this device last saw, when it kept one. A device that kept nothing follows the system. */

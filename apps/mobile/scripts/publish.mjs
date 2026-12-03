@@ -41,7 +41,7 @@ function capture(command, args) {
 
 /**
  * What `expo-updates runtimeversion:resolve` prints: one JSON line, the `runtimeVersionInfo` that
- * `resolveRuntimeVersion` in `expo-updates/cli/build/resolveRuntimeVersion.js` (57.0.24) passes to
+ * `resolveRuntimeVersion` in `expo-updates/cli/build/resolveRuntimeVersion.js` (58.0.20) passes to
  * `console.log(JSON.stringify(...))`. `resolveRuntimeVersionAsync` returns `runtimeVersion: null`
  * when the app config sets none; that is not publishable, because the version names the directory
  * the server reads, so null and the empty string fail the decode. `fingerprintSources` and

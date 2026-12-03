@@ -1,7 +1,7 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack'
 import { Option } from 'effect'
 import { useRef, useState } from 'react'
-import type { TextInput } from 'react-native'
+import type { TextInputInstance } from 'react-native'
 import { commit } from '../../data/haptics'
 import { EmailEntry } from '../../data/signing'
 import { Button, Field, Notice } from '../../ui/ui'
@@ -25,7 +25,7 @@ export function Create({ route }: NativeStackScreenProps<DoorRoutes, 'Create'>) 
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
   const [tried, setTried] = useState(false)
-  const secret = useRef<TextInput>(null)
+  const secret = useRef<TextInputInstance>(null)
   const attempt = useAttempt()
   const nameless = name.trim().length === 0
   const short = password.length < SHORTEST

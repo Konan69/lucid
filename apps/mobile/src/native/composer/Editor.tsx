@@ -1,6 +1,6 @@
 import { Keyboard, View } from 'react-native'
 import { useImperativeHandle, useRef } from 'react'
-import { TextInput, type TextInput as RNTextInput } from 'react-native'
+import { TextInput, type TextInputInstance } from 'react-native'
 
 import { useThemeColor } from '../../data/color'
 import { useFontFamily } from '../../data/font'
@@ -26,7 +26,7 @@ export function ComposerEditor({
   onSubmit: _onSubmit,
   ...props
 }: ComposerEditorProps) {
-  const inputRef = useRef<RNTextInput>(null)
+  const inputRef = useRef<TextInputInstance>(null)
   const bodyText = MOBILE_TYPOGRAPHY.body
   const foregroundColor = useThemeColor('--color-foreground')
   const placeholderColor = useThemeColor('--color-placeholder')

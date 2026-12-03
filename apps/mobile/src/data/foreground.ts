@@ -1,6 +1,6 @@
 import * as Atom from 'effect/reactivity/Atom'
 import { useSyncExternalStore } from 'react'
-import { AppState, type View } from 'react-native'
+import { AppState, type ViewInstance } from 'react-native'
 
 /**
  * Coming back to the app.
@@ -48,7 +48,7 @@ export const reconnected = () => {
  */
 export const onForeground =
   (wake: () => void) =>
-  (view: View | null): (() => void) => {
+  (view: ViewInstance | null): (() => void) => {
     if (view !== null) waiting.add(wake)
     return () => {
       waiting.delete(wake)
@@ -62,7 +62,7 @@ export const onForeground =
  */
 export const onCatchUp =
   (wake: () => void) =>
-  (view: View | null): (() => void) => {
+  (view: ViewInstance | null): (() => void) => {
     if (view !== null) catching.add(wake)
     return () => {
       catching.delete(wake)

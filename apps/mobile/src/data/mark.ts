@@ -18,15 +18,17 @@ import menuMark from '../../assets/menu.png'
 let drawable = false
 const listeners = new Set<() => void>()
 
-Image.getSize(
-  Image.resolveAssetSource(menuMark).uri,
-  () => {
-    drawable = true
-    for (const listener of listeners) listener()
-  },
-  // No answer is the fallback's case: the button keeps the system's symbol.
-  () => undefined,
-)
+const mark = Image.resolveAssetSource(menuMark)
+if (mark !== undefined)
+  Image.getSize(
+    mark.uri,
+    () => {
+      drawable = true
+      for (const listener of listeners) listener()
+    },
+    // No answer is the fallback's case: the button keeps the system's symbol.
+    () => undefined,
+  )
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener)

@@ -1,7 +1,7 @@
 # Vivid mobile
 
-A separate React Native application for iOS and Android, built with Expo `57.0.24` and React
-Native `0.86.3`. Native stack screens use the same contracts, RPC client, and product state as
+A separate React Native application for iOS and Android, built with Expo `58.0.22` and React
+Native `0.88.1`. Native stack screens use the same contracts, RPC client, and product state as
 web and desktop. Current routes are declared in `src/workspace.ts`; historical source mappings
 remain in [T3-SOURCE.md](./T3-SOURCE.md).
 
@@ -28,7 +28,7 @@ pnpm --filter @vivid/mobile android
 pnpm --filter @vivid/mobile ios  # macOS + Xcode required
 ```
 
-`android` and `ios` generate missing native projects using the SDK 57 bare template selected in
+`android` and `ios` generate missing native projects using the SDK 58 bare template selected in
 `apps/mobile/scripts/native.mjs`, then run Expo's native build. They require Android SDK/JDK or Xcode.
 No physical-device validation is claimed; [current status](../../docs/14-product-feature-set-and-grok-bot-parity.md)
 records mobile as tested in suites, not run on a device. Older validation notes describe their
